@@ -6,7 +6,7 @@ import { sendEmail } from "../Config/email";
 
 export const subscribeNewsletter = async (
   req: Request<{}, {}, NewsletterPayload>,
-  res: Response
+  res: Response,
 ) => {
   const { email } = req.body;
 
@@ -14,10 +14,10 @@ export const subscribeNewsletter = async (
     return res.status(400).json({ message: "Email is required" });
   }
 
-  // const emailExists = await NewsLetterModel.findOne({ email });
-  // if (emailExists) {
-  //   return res.status(400).json({ message: "Email already subscribed" });
-  // }
+  const emailExists = await NewsLetterModel.findOne({ email });
+  if (emailExists) {
+    return res.status(400).json({ message: "Email already subscribed" });
+  }
 
   try {
     // await new NewsLetterModel({ email }).save();
@@ -31,7 +31,7 @@ export const subscribeNewsletter = async (
         <p>You'll now receive updates, news, and offers.</p>
         <br/>
         <small>If you didn't subscribe, you can ignore this email.</small>
-      `
+      `,
     ).catch((err) => {
       console.error("SendGrid email failed:", err);
     });

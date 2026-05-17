@@ -4,7 +4,7 @@ import { ContactModel } from "../Models/Contact";
 
 export const SubmitContactForm = async (
   req: Request<{}, {}, ContactPayload>,
-  res: Response
+  res: Response,
 ) => {
   const { name, email, subject, message } = req.body;
 
@@ -16,7 +16,7 @@ export const SubmitContactForm = async (
     await ContactModel.create({ name, email, subject, message });
     return res
       .status(201)
-      .json({ message: "Contact form submitted successfully." });
+      .json({ message: "Contact form submission received." });
   } catch (error) {
     console.log(error, "Error Submitting the contact form");
     res.status(500).json({ message: "Server Error" });
